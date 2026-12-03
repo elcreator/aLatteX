@@ -10,7 +10,7 @@ All existing Evolution CMS template syntax is fully supported alongside Latte sy
 
 ## See it in action
 
-[![A page using a Latte template](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/04-db-template-page.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/04-db-template-page.mp4)
+[![A page using a Latte template](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/04-db-template-page.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/04-db-template-page.mp4)
 
 More: [all 28 demo clips](https://github.com/elcreator/videoassets/blob/main/aLatteX/README.md)
 
@@ -32,7 +32,7 @@ php artisan package:installrequire elcreator/alattex "*"
 
 Then open **System Settings → Site** and select **aLatteX** in the *Chunk processor* radio group.
 
-[![Enable the parser](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/02-enable-parser.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/02-enable-parser.mp4)
+[![Enable the parser](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/02-enable-parser.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/02-enable-parser.mp4)
 
 ---
 
@@ -65,9 +65,9 @@ running; pass `--force` to skip the prompt.
 
 The same files are this package's test fixtures — see [docs/demo.md](docs/demo.md).
 
-[![Install the demo set](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/01-install-demo.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/01-install-demo.mp4)
+[![Install the demo set](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/01-install-demo.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/01-install-demo.mp4)
 
-[![Remove the demo](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/28-remove-demo.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/28-remove-demo.mp4)
+[![Remove the demo](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/28-remove-demo.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/28-remove-demo.mp4)
 
 ---
 
@@ -133,7 +133,7 @@ Important caveats:
 - Regular EVO tags written directly in the template are passed through for the
   default Evolution CMS parser to handle.
 
-[![Chunks and snippets page](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/13-page-chunks-snippets.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/13-page-chunks-snippets.mp4)
+[![Chunks and snippets page](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/13-page-chunks-snippets.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/13-page-chunks-snippets.mp4)
 
 ### Caching
 
@@ -141,9 +141,9 @@ Latte compiles each template to a PHP file stored in `storage/framework/cache/la
 
 Evolution CMS page-level caching (`enable_cache`) works as normal on top of this.
 
-[![Template cache refresh](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/21-template-cache-refresh.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/21-template-cache-refresh.mp4)
+[![Template cache refresh](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/21-template-cache-refresh.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/21-template-cache-refresh.mp4)
 
-[![Cacheable snippets](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/22-cacheable-snippets.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/22-cacheable-snippets.mp4)
+[![Cacheable snippets](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/22-cacheable-snippets.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/22-cacheable-snippets.mp4)
 
 ### Debugging
 
@@ -155,11 +155,11 @@ BlueScreen that reports a Latte compile error against the template it came from.
 Nothing to install, and nothing registered when Tracy is off - see
 [docs/latte-syntax.md](docs/latte-syntax.md#debugging-with-tracy).
 
-[![Tracy panel](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/23-tracy-panel.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/23-tracy-panel.mp4)
+[![Tracy panel](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/23-tracy-panel.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/23-tracy-panel.mp4)
 
-[![Tracy dump](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/24-tracy-dump.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/24-tracy-dump.mp4)
+[![Tracy dump](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/24-tracy-dump.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/24-tracy-dump.mp4)
 
-[![Tracy BlueScreen](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/25-tracy-bluescreen.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/25-tracy-bluescreen.mp4)
+[![Tracy BlueScreen](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/25-tracy-bluescreen.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/25-tracy-bluescreen.mp4)
 
 ---
 
@@ -167,7 +167,7 @@ Nothing to install, and nothing registered when Tracy is off - see
 
 Templates are written in the admin panel (*Elements → Templates*), or in a file, using standard Latte syntax. EVO tags can appear anywhere alongside Latte tags.
 
-[![Database template with Latte and EVO tags](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/03-db-template-latte-evo.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/03-db-template-latte-evo.mp4)
+[![Database template with Latte and EVO tags](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/03-db-template-latte-evo.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/03-db-template-latte-evo.mp4)
 
 ### In the database, or in a file
 
@@ -183,11 +183,11 @@ Choosing *In a file* with **Latte (.latte)** scaffolds the file and hands render
 
 The switch and the engine dropdown need Evolution CMS 3.5.9 or newer. On older cores a template whose alias matches `views/<alias>.latte` is still rendered from that file — the CMS has always preferred a matching view — there is simply no UI for creating one.
 
-[![The Template code switch](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/05-template-code-switch.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/05-template-code-switch.mp4)
+[![The Template code switch](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/05-template-code-switch.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/05-template-code-switch.mp4)
 
-[![Move a template into a file](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/06-file-template.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/06-file-template.mp4)
+[![Move a template into a file](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/06-file-template.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/06-file-template.mp4)
 
-[![evo_tags config](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/27-evo-tags-config.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/27-evo-tags-config.mp4)
+[![evo_tags config](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/27-evo-tags-config.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/27-evo-tags-config.mp4)
 
 ### Layouts and chunk partials
 
@@ -205,9 +205,9 @@ file template with alias `base`. The explicit `chunk:` prefix compiles that
 chunk as Latte and passes native Latte arguments. Without it, `{{ProductCard}}`
 keeps the existing EVO behavior and Latte source in the chunk stays literal.
 
-[![Layouts with extends](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/07-layouts-extends.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/07-layouts-extends.mp4)
+[![Layouts with extends](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/07-layouts-extends.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/07-layouts-extends.mp4)
 
-[![Chunks as Latte partials](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/08-chunk-partials.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/08-chunk-partials.mp4)
+[![Chunks as Latte partials](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/08-chunk-partials.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/08-chunk-partials.mp4)
 
 ### Available variables
 
@@ -223,7 +223,7 @@ The booted application is available too: templates may call `$evo` methods,
 that returns arrays or DTOs for production queries; see
 [Eloquent and Laravel services](docs/interop.md#eloquent-and-laravel-services).
 
-[![Fields and TVs page](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/17-page-fields-tvs.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/17-page-fields-tvs.mp4)
+[![Fields and TVs page](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/17-page-fields-tvs.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/17-page-fields-tvs.mp4)
 
 ### Example template
 
@@ -265,7 +265,7 @@ that returns arrays or DTOs for production queries; see
 </html>
 ```
 
-[![Latte basics page](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/11-page-basics.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/11-page-basics.mp4)
+[![Latte basics page](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/11-page-basics.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/11-page-basics.mp4)
 
 ### Native Latte helper functions
 
@@ -282,7 +282,7 @@ These are registered by the plugin as first-class Latte functions and can be use
 
 > **Tip:** `evoSnippet` and `evoUncachedSnippet` return the raw EVO tag string, not the snippet output. This ensures snippet caching behaviour is preserved — the tag is resolved in EVO's own parsing pass after Latte finishes.
 
-[![evo* helper functions](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/09-evo-helper-functions.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/09-evo-helper-functions.mp4)
+[![evo* helper functions](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/09-evo-helper-functions.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/09-evo-helper-functions.mp4)
 
 ### Supported EVO syntax (pass-through)
 
@@ -303,7 +303,7 @@ Parameters follow standard EVO syntax:
 [[snippetName?&param1=`value1`&param2=`value2`]]
 ```
 
-[![EVO syntax page](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/12-page-evo-syntax.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/12-page-evo-syntax.mp4)
+[![EVO syntax page](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/12-page-evo-syntax.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/12-page-evo-syntax.mp4)
 
 ---
 
@@ -343,11 +343,11 @@ variables, `|` offers filters and `n:` offers the attribute forms. The list is
 asked of the engine at render time, so it is whatever the installed Latte and
 its extensions really provide.
 
-[![Template editor highlighting](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/18-editor-highlighting.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/18-editor-highlighting.mp4)
+[![Template editor highlighting](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/18-editor-highlighting.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/18-editor-highlighting.mp4)
 
-[![Filter completion](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/19-editor-completion.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/19-editor-completion.mp4)
+[![Filter completion](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/19-editor-completion.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/19-editor-completion.mp4)
 
-[![Resource editor highlights EVO tags only](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/20-resource-editor-evo-only.webp)](https://github.com/elcreator/videoassets/blob/main/aLatteX/20-resource-editor-evo-only.mp4)
+[![Resource editor highlights EVO tags only](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/20-resource-editor-evo-only.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/20-resource-editor-evo-only.mp4)
 
 ---
 
@@ -385,11 +385,11 @@ aLatteX/
 
 ## Demo clips
 
-- [Demo index page](https://github.com/elcreator/videoassets/blob/main/aLatteX/10-page-home.mp4)
-- [Raw output page](https://github.com/elcreator/videoassets/blob/main/aLatteX/14-page-raw-output.mp4)
-- [Extending a layout page](https://github.com/elcreator/videoassets/blob/main/aLatteX/15-page-extends-page.mp4)
-- [Three levels deep page](https://github.com/elcreator/videoassets/blob/main/aLatteX/16-page-extends-article.mp4)
-- [Error in the event log](https://github.com/elcreator/videoassets/blob/main/aLatteX/26-error-event-log.mp4)
+- [Demo index page](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/10-page-home.mp4)
+- [Raw output page](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/14-page-raw-output.mp4)
+- [Extending a layout page](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/15-page-extends-page.mp4)
+- [Three levels deep page](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/16-page-extends-article.mp4)
+- [Error in the event log](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/26-error-event-log.mp4)
 
 ---
 
