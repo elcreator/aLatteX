@@ -19,6 +19,10 @@ composer demo:remove      # or: php artisan alattex:demo:remove
 | [evo-syntax.md](evo-syntax.md) | The six Evolution CMS tag forms, the `evo*` Latte functions this plugin adds, and when to use which. |
 | [interop.md](interop.md) | The order the two parsers run in, and every consequence of it - chunks, snippets, raw output, caching, and the escaping/safety model. |
 | [demo.md](demo.md) | The demo set: what it installs, what each page proves, and how the test suite reuses it. |
+| [writing-templates.md](writing-templates.md) | Templates in the database or in a file, layouts and chunk partials, the variables a template gets, and the `evo*` helpers. |
+| [architecture.md](architecture.md) | How it works: the rendering pipeline, compatibility with regular EVO template code, caching, debugging, and the file structure. |
+| [admin-panel.md](admin-panel.md) | The *Chunk processor* setting, and Latte highlighting and completion in the template editor. |
+| [videos.md](videos.md) | The demo clips, by topic. |
 
 ## The one rule
 
