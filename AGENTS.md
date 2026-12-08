@@ -165,7 +165,7 @@ template source.
 | `[(name)]` | System setting |
 | `[+name+]` | Placeholder |
 
-Snippet parameters: `[[name?&key=\`value\`&key2=\`value2\`]]`
+Snippet parameters: `` [[name?&key=`value`&key2=`value2`]] ``
 
 ---
 
