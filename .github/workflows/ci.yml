@@ -73,6 +73,9 @@ jobs:
       - name: Validate composer.json
         run: composer validate --no-check-publish
 
+      - name: Check snippet calls in Markdown code
+        run: php ci/lib/check-md-backticks.php
+
       # ci/plugin.env is the single per-repository file in this pipeline, and
       # how the suite is run is one of the things it decides.
       - name: Read pipeline settings
