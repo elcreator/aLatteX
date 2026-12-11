@@ -1,7 +1,7 @@
 {
   "name": "elcreator/alattex",
   "license": "GPL-3.0-or-later",
-  "description": "A Latte eXtended template parser for Evolution CMS",
+  "description": "aLatteX helps Evolution CMS developers write cleaner, safer templates by adding Latte 3 as a template parser that compiles templates to cached PHP and runs alongside the classic EVO tags.",
   "type": "evolutioncms-plugin",
   "keywords": [
     "evo",
