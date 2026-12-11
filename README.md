@@ -1,6 +1,8 @@
 # aLatteX
 
-**A Latte eXtended template parser for Evolution CMS.**
+aLatteX helps Evolution CMS developers write cleaner, safer templates by adding [Latte 3](https://latte.nette.org) as a template parser that compiles templates to cached PHP and runs alongside the classic EVO tags.
+
+[![A page using a Latte template](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/04-db-template-page.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/04-db-template-page.mp4)
 
 Adds [Latte 3.x](https://latte.nette.org) as a third template-parser option alongside the built-in *DocumentParser* and *DLTemplate*. Templates are compiled to PHP by Latte and cached, and they can live wherever suits the project: written in the admin panel and stored in the database, or kept in `views/<alias>.latte` as files under version control. The manager's *Template code* switch chooses per template, and aLatteX registers itself as one of the engines it can create a file for.
 
@@ -84,21 +86,7 @@ Templates are written in the admin panel (*Elements → Templates*), or in a fil
 
 ## Demo content
 
-A working example of every construct in [the documentation](docs/README.md) — eight pages, eight templates, six
-chunks, five snippets, three template variables and two layout files — can be
-installed into the site:
-
-```bash
-composer demo:install     # or: cd core && php artisan alattex:demo:install
-composer demo:remove      # or: cd core && php artisan alattex:demo:remove
-```
-
-Everything lands in an **aLatteX demo** category and under `/alattex-demo`, so
-it is one folder in each manager tree and one subtree in the resource tree.
-Both commands are idempotent, address elements by name, and prompt before
-running; pass `--force` to skip the prompt.
-
-The same files are this package's test fixtures — see [docs/demo.md](docs/demo.md).
+A working example of every construct, installed with `composer demo:install` and removed with `composer demo:remove`. Details: [docs/demo.md](docs/demo.md).
 
 ---
 
@@ -120,8 +108,6 @@ The same files are this package's test fixtures — see [docs/demo.md](docs/demo
 ## Videos
 
 All 28 demo clips, by topic: [docs/videos.md](docs/videos.md).
-
-[![A page using a Latte template](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/04-db-template-page.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/04-db-template-page.mp4)
 
 ---
 
