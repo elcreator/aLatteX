@@ -221,7 +221,7 @@ did, which is what the two artisan commands print.
 
 ## Install and remove
 
-A working example of every construct in [the documentation](docs/README.md) — eight pages, eight templates, six
+A working example of every construct in [the documentation](README.md) — eight pages, eight templates, six
 chunks, five snippets, three template variables and two layout files — can be
 installed into the site:
 
@@ -235,4 +235,4 @@ it is one folder in each manager tree and one subtree in the resource tree.
 Both commands are idempotent, address elements by name, and prompt before
 running; pass `--force` to skip the prompt.
 
-The same files are this package's test fixtures — see [docs/demo.md](docs/demo.md).
+The same files are this package's test fixtures (described above).
