@@ -5,6 +5,12 @@ opaque token before Latte runs and restores it afterwards, so Evolution CMS
 receives byte-for-byte what you wrote and parses it in `parseDocumentSource()`
 exactly as it would under DocumentParser.
 
+## See it in action
+
+[![EVO syntax page](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/12-page-evo-syntax.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/12-page-evo-syntax.mp4)
+
+[![Raw output page](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/14-page-raw-output.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/14-page-raw-output.mp4)
+
 What aLatteX adds is a second way to write the same six things, as Latte
 function calls - useful precisely when the tag cannot be written as a literal.
 

@@ -2,6 +2,14 @@
 
 When the plugin is installed, opening **System Settings** shows an **aLatteX** radio button added to the *Chunk processor* group next to *DocumentParser* and *DLTemplate*.
 
+## See it in action
+
+[![Enable the parser](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/02-enable-parser.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/02-enable-parser.mp4)
+
+[![Template editor highlighting](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/18-editor-highlighting.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/18-editor-highlighting.mp4)
+
+[![Resource editor](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/20-resource-editor-evo-only.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/20-resource-editor-evo-only.mp4)
+
 Selecting **aLatteX** and saving enables Latte template processing site-wide.
 
 ## Editing templates

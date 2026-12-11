@@ -4,6 +4,12 @@ A working site's worth of aLatteX: six pages, six templates, six chunks, five
 snippets and three template variables, installed into a real Evolution CMS
 database so you can open them in a browser and read them in the manager.
 
+## See it in action
+
+[![Install the demo set](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/01-install-demo.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/01-install-demo.mp4)
+
+[![Remove the demo](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/28-remove-demo.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/28-remove-demo.mp4)
+
 The same files are this package's test fixtures, so what the documentation
 claims, what a developer clicks through, and what CI renders are the same bytes.
 
