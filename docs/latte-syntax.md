@@ -5,6 +5,12 @@ upstream documentation applies in full. This page is the subset that matters in
 practice, written against a CMS template rather than a filesystem one, plus the
 short list of things that genuinely do not work here.
 
+## See it in action
+
+[![Layouts](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/07-layouts-extends.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/07-layouts-extends.mp4)
+
+[![Chunk partials](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/08-chunk-partials.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/08-chunk-partials.mp4)
+
 Everything below is rendered by `demo/templates/basics.latte`, which the demo
 installs as the page **Latte basics**.
 

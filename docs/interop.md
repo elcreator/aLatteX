@@ -2,6 +2,12 @@
 
 Everything on this page follows from one fact:
 
+## See it in action
+
+[![evo* helper functions](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/09-evo-helper-functions.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/09-evo-helper-functions.mp4)
+
+[![Chunks and snippets page](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/13-page-chunks-snippets.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/13-page-chunks-snippets.mp4)
+
 ```
 DB template
   -> aLatteX replaces every EVO tag with an opaque token

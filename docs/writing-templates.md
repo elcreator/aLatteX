@@ -2,6 +2,14 @@
 
 Templates are written in the admin panel (*Elements → Templates*), or in a file, using standard Latte syntax. EVO tags can appear anywhere alongside Latte tags.
 
+## See it in action
+
+[![Database template with Latte and EVO tags](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/03-db-template-latte-evo.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/03-db-template-latte-evo.mp4)
+
+[![The Template code switch](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/05-template-code-switch.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/05-template-code-switch.mp4)
+
+[![Move a template into a file](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/06-file-template.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aLatteX/06-file-template.mp4)
+
 ## In the database, or in a file
 
 The template form's **Template code** switch has three settings:
