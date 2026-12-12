@@ -378,7 +378,10 @@ Two independent caches, neither of which you have to manage by hand.
 
 **Latte's compiled templates** live in `storage/framework/cache/latte/`. The
 cache key is derived from the template's own content, so saving a template in
-the manager invalidates it automatically. Nothing needs clearing.
+the manager invalidates it automatically. Nothing needs clearing, but the CMS's
+*Clear cache* (and every `clearCache('full')`, which fires `OnCacheUpdate`)
+deletes the compiled templates as well, the way the core deletes Blade's
+compiled views.
 
 **The CMS page cache** works exactly as before, and is what makes the
 difference between `[[snippet]]` and `[!snippet!]` visible: the cacheable form

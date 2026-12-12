@@ -2,7 +2,6 @@
 
 namespace Elcreator\aLatteX;
 
-use Latte\Engine;
 use Latte\Extension;
 
 /**
@@ -30,7 +29,7 @@ use Latte\Extension;
  */
 class LattexEngine
 {
-    private Engine $latte;
+    private CompileAwareEngine $latte;
     private EvoSyntaxBridge $bridge;
     private SourceLoader $loader;
 
@@ -38,10 +37,13 @@ class LattexEngine
     public function __construct(?array $viewPaths = null)
     {
         $this->bridge = new EvoSyntaxBridge();
-        $this->latte  = new Engine();
+        $this->latte  = new CompileAwareEngine($this->warnAboutLatteInEvoTags(...));
         $this->loader = new SourceLoader($this->bridge, $viewPaths ?? $this->resolveViewPaths());
 
-        $cacheDir = $this->resolveCacheDir();
+        $cacheDir = self::cacheDirectory();
+        if (!is_dir($cacheDir)) {
+            mkdir($cacheDir, 0755, true);
+        }
         $this->latte->setTempDirectory($cacheDir);
 
         $this->latte->addExtension(new EvoExtension());
@@ -198,7 +200,88 @@ class LattexEngine
         ];
     }
 
+    /**
+     * Delete the compiled templates, so that every template compiles again
+     * from its source on its next render.
+     *
+     * Each compiled file is keyed by its source, so an edit never needs this
+     * to show. It is the CMS's "Clear cache" made to mean what it says - the
+     * core deletes Blade's compiled views at the same point - and the only
+     * thing that removes copies of sources that have since changed.
+     *
+     * @return int how many files were deleted
+     */
+    public static function clearCompiledTemplates(): int
+    {
+        $dir = self::cacheDirectory();
+        $deleted = 0;
+
+        foreach (is_dir($dir) ? (scandir($dir) ?: []) : [] as $entry) {
+            // Latte's names: <base>latte--<hash>.php, plus its .lock and .tmp.
+            if (!preg_match('/latte--\w+\.php(?:\.lock|\.tmp)?$/D', $entry)) {
+                continue;
+            }
+
+            $path = $dir . '/' . $entry;
+            if (!is_file($path)) {
+                continue;
+            }
+
+            if (str_ends_with($entry, '.php') && function_exists('opcache_invalidate')) {
+                @opcache_invalidate($path, true);
+            }
+
+            // On Windows a lock held by a render in progress cannot be deleted;
+            // that file is left for the next clear.
+            if (@unlink($path)) {
+                $deleted++;
+            }
+        }
+
+        return $deleted;
+    }
+
     // -------------------------------------------------------------------------
+
+    /**
+     * Warn about a Latte expression written inside an EVO tag.
+     *
+     * The tag is set aside before Latte compiles, so the `{$id}` in
+     * ``[!Badge? &id=`{$id}`!]`` reaches the snippet as literal text and
+     * nothing fails. A warning, not an error: a snippet may be handed Latte
+     * source on purpose, to render it itself.
+     */
+    private function warnAboutLatteInEvoTags(string $name): void
+    {
+        try {
+            $tags = EvoSyntaxBridge::tagsWithLatteExpressions($this->loader->source($name));
+
+            foreach ($tags as $tag) {
+                self::warn(sprintf(
+                    'aLatteX: %s: the Latte expression in %s is not evaluated. EVO tags are set aside'
+                    . ' before Latte compiles, so it reaches the element as literal text. Use %s instead.',
+                    $name,
+                    $tag,
+                    EvoSyntaxBridge::latteEquivalent($tag),
+                ));
+            }
+        } catch (\Throwable) {
+            // A diagnostic must not cost the page that compiled fine.
+        }
+    }
+
+    private static function warn(string $message): void
+    {
+        $evo = function_exists('evo') ? evo() : null;
+
+        if (is_object($evo) && method_exists($evo, 'logEvent')) {
+            $evo->logEvent(0, 2, htmlspecialchars($message), 'aLatteX');
+
+            return;
+        }
+
+        trigger_error($message, E_USER_WARNING);
+    }
 
     /**
      * What to call a template held in the database.
@@ -220,20 +303,14 @@ class LattexEngine
             : 'Evolution template';
     }
 
-    private function resolveCacheDir(): string
+    private static function cacheDirectory(): string
     {
         // Prefer Laravel's storage_path() if available
         if (function_exists('storage_path')) {
-            $dir = storage_path('framework/cache/latte');
-        } else {
-            $dir = rtrim(sys_get_temp_dir(), '/\\') . '/latte_cache';
+            return storage_path('framework/cache/latte');
         }
 
-        if (!is_dir($dir)) {
-            mkdir($dir, 0755, true);
-        }
-
-        return $dir;
+        return rtrim(sys_get_temp_dir(), '/\\') . '/latte_cache';
     }
 
     /** @return list<string> */

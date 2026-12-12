@@ -85,6 +85,24 @@ Event::listen('evolution.OnLoadWebDocument', function (): void {
 });
 
 // ---------------------------------------------------------------------------
+// Cache: compiled templates go when the CMS cache does
+// ---------------------------------------------------------------------------
+
+/**
+ * OnCacheUpdate fires each time the core rebuilds its site cache, which every
+ * clearCache('full') does: the manager's Clear cache, `artisan cache:clear-full`,
+ * a chunk or template save, eMCP's cache tool. OnSiteRefresh would miss the
+ * calls made from code.
+ *
+ * A document save rebuilds the site cache too, so templates also recompile
+ * once after one. Compiling is cheap next to a cache that a clear does not
+ * clear.
+ */
+Event::listen('evolution.OnCacheUpdate', function (): void {
+    LattexEngine::clearCompiledTemplates();
+});
+
+// ---------------------------------------------------------------------------
 // Admin panel: inject aLatteX option into the chunk_processor radio group
 // ---------------------------------------------------------------------------
 

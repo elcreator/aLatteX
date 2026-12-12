@@ -174,6 +174,15 @@ final class FakeEvolutionCore
         return $this->chunks[$name] ?? null;
     }
 
+    /** @var list<array{type: int, message: string, source: string}> */
+    public array $events = [];
+
+    /** The event log, kept in memory so a test can read what was reported. */
+    public function logEvent(int $evtid, int $type, string $msg, string $source = 'Parser'): void
+    {
+        $this->events[] = ['type' => $type, 'message' => $msg, 'source' => $source];
+    }
+
     /**
      * A snippet run from inside the Latte pass, the way a template asks for
      * data rather than for markup - see demo/snippets/rows.php.

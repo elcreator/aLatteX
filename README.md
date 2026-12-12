@@ -13,7 +13,7 @@ All existing Evolution CMS template syntax is fully supported alongside Latte sy
 ## Features
 
 - Templates written in the admin panel and stored in the database, or kept in `views/<alias>.latte` files, chosen per template with the *Template code* switch.
-- Compiled to PHP and cached; the cache invalidates as soon as the template changes.
+- Compiled to PHP and cached; the cache invalidates as soon as the template changes, and the CMS's *Clear cache* empties it.
 - Layouts and partials: `{layout}`, `{include}`, and chunks compiled as Latte with `chunk:<name>`.
 - `evo*` Latte functions for chunks, snippets, TVs, settings and placeholders.
 - Latte highlighting and completion in the manager's template editor.
@@ -81,6 +81,8 @@ Templates are written in the admin panel (*Elements → Templates*), or in a fil
 </body>
 </html>
 ```
+
+EVO tags are set aside before Latte runs, so a Latte variable inside one is not evaluated: ``[!StockBadge? &id=`{$product['id']}`!]`` passes the text `{$product['id']}`. Use the Latte function instead, `{evoUncachedSnippet('StockBadge', ['id' => $product['id']])}`; aLatteX logs a warning naming the tag when it compiles a template that does this.
 
 ---
 

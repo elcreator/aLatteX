@@ -204,3 +204,41 @@ test('a source cache identity does not depend on what was protected before it', 
 
     assertSame($first, $second);
 });
+
+/**
+ * An EVO tag is set aside whole before Latte compiles, so a Latte expression
+ * written inside one is never evaluated - the snippet gets the braces.
+ */
+test('finds the EVO tags that carry a Latte expression', function (): void {
+    $template = <<<'LATTE'
+<p>{$product['title']}</p>
+[!StockBadge? &id=`{$product['id']}`!]
+[[Price? &id=`{=$product['id'] + 1}`]]
+{{Card? &title=`{$title}`}}
+[!StockBadge? &id=`[*id*]`!]
+[[Plain]]
+<b>{$outside}</b>
+LATTE;
+
+    assertSame(
+        [
+            '{{Card? &title=`{$title}`}}',
+            '[[Price? &id=`{=$product[\'id\'] + 1}`]]',
+            '[!StockBadge? &id=`{$product[\'id\']}`!]',
+        ],
+        EvoSyntaxBridge::tagsWithLatteExpressions($template),
+    );
+
+    assertSame([], EvoSyntaxBridge::tagsWithLatteExpressions('{$a} [[Snippet? &x=`$b`]] {evoSnippet(\'S\', [\'id\' => $id])}'));
+});
+
+test('names the Latte call that replaces each EVO tag', function (string $tag, string $expected): void {
+    assertSame($expected, EvoSyntaxBridge::latteEquivalent($tag));
+})->with([
+    'uncached snippet' => ['[!StockBadge? &id=`{$id}`!]', "{evoUncachedSnippet('StockBadge', ['param' => \$value])}"],
+    'cached snippet' => ['[[Price?&id=`{$id}`]]', "{evoSnippet('Price', ['param' => \$value])}"],
+    'chunk with parameters' => ['{{Card? &title=`{$t}`}}', "{include 'chunk:Card', param: \$value}"],
+    'template variable' => ['[*price:math=`{$x}`*]', "{evoTv('price')}"],
+    'setting' => ['[(site_name:default=`{$x}`)]', "{evoSetting('site_name')}"],
+    'placeholder' => ['[+note:default=`{$x}`+]', "{evoPlaceholder('note')}"],
+]);

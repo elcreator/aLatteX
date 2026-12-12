@@ -63,6 +63,14 @@ final class SourceLoader implements Loader
 
     public function getContent(string $name): string
     {
+        return $this->bridge->protect($this->source($name));
+    }
+
+    /**
+     * The template as written, before its EVO tags are set aside.
+     */
+    public function source(string $name): string
+    {
         if (array_key_exists($name, $this->sources)) {
             $source = $this->sources[$name];
         } elseif (str_starts_with($name, self::CHUNK_PREFIX)) {
@@ -79,7 +87,7 @@ final class SourceLoader implements Loader
             }
         }
 
-        return $this->bridge->protect($source);
+        return $source;
     }
 
     /**

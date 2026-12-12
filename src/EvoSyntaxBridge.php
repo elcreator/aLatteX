@@ -168,6 +168,57 @@ class EvoSyntaxBridge
     }
 
     /**
+     * The EVO tags in a template that carry a Latte expression, such as
+     * ``[!StockBadge? &id=`{$product['id']}`!]``.
+     *
+     * protect() sets a tag aside before Latte compiles, so the expression
+     * inside it is never evaluated: the snippet receives the text `{$…}`.
+     *
+     * @return list<string>
+     */
+    public static function tagsWithLatteExpressions(string $template): array
+    {
+        $found = [];
+
+        foreach (self::patterns() as $pattern) {
+            if (!preg_match_all($pattern, $template, $matches)) {
+                continue;
+            }
+
+            foreach ($matches[0] as $tag) {
+                if (preg_match('/\{(?:=\s*)?\$/', $tag)) {
+                    $found[] = $tag;
+                }
+            }
+        }
+
+        return array_values(array_unique($found));
+    }
+
+    /**
+     * The Latte call that does what an EVO tag does, with values Latte can
+     * fill in. A chunk has no evo* helper that takes parameters, so its
+     * equivalent is a chunk partial.
+     */
+    public static function latteEquivalent(string $tag): string
+    {
+        preg_match('/^(\{\{|\[\[|\[!|\[\*|\[\(|\[\+)\s*([A-Za-z0-9_.\-#@\/]*)/', $tag, $m);
+        $name = $m[2] ?? '';
+        $hasParams = (bool) preg_match('/[?&]/', substr($tag, strlen($m[0] ?? '')));
+        $params = $hasParams ? ", ['param' => \$value]" : '';
+
+        return match ($m[1] ?? '') {
+            '{{' => "{include 'chunk:$name'" . ($hasParams ? ', param: $value' : '') . '}',
+            '[[' => "{evoSnippet('$name'$params)}",
+            '[!' => "{evoUncachedSnippet('$name'$params)}",
+            '[*' => "{evoTv('$name')}",
+            '[(' => "{evoSetting('$name')}",
+            '[+' => "{evoPlaceholder('$name')}",
+            default => 'the matching evo* Latte function',
+        };
+    }
+
+    /**
      * Restore the original EVO syntax tags from their placeholder tokens.
      * Call after Latte has rendered the template.
      */

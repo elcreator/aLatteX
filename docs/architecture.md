@@ -59,10 +59,18 @@ Important caveats:
   A chunk explicitly loaded as `chunk:<name>` is a Latte partial instead.
 - Regular EVO tags written directly in the template are passed through for the
   default Evolution CMS parser to handle.
+- A Latte expression inside an EVO tag is not evaluated, because the whole tag
+  is set aside before Latte compiles: ``[!StockBadge? &id=`{$product['id']}`!]``
+  passes the text `{$product['id']}` to the snippet. Use the Latte function
+  instead, `{evoUncachedSnippet('StockBadge', ['id' => $product['id']])}`.
+  aLatteX logs a warning in the event log, naming the template, the tag and the
+  function, each time such a template is compiled.
 
 ## Caching
 
-Latte compiles each template to a PHP file stored in `storage/framework/cache/latte/`. The cache key is derived from the template content itself, so the compiled cache invalidates as soon as the template changes - whether it was saved in the admin panel or edited as a file.
+Latte compiles each template to a PHP file stored in `storage/framework/cache/latte/`. The cache key is derived from the template content itself, so the compiled cache invalidates as soon as the template changes - whether it was saved in the admin panel or edited as a file. A `chunk:` partial is keyed by the chunk's current code the same way.
+
+The CMS's *Clear cache* empties that directory too: the plugin listens to `OnCacheUpdate`, which every `clearCache('full')` fires - the manager button, `artisan cache:clear-full`, element saves and code that calls it. A document save rebuilds the site cache as well, so templates recompile once after one.
 
 Evolution CMS page-level caching (`enable_cache`) works as normal on top of this.
 
@@ -93,6 +101,7 @@ aLatteX/
 └── src/
     ├── aLattexServiceProvider.php  Laravel service provider
     ├── LattexEngine.php            Latte engine wrapper + render pipeline
+    ├── CompileAwareEngine.php      Latte's engine with an after-compile hook
     ├── LatteViewEngine.php         renders views/<alias>.latte for the view factory
     ├── SourceLoader.php            names the template Latte is rendering
     ├── TracyBridge.php             wires the panel to the CMS's Tracy bar

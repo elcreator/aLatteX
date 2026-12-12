@@ -29,10 +29,11 @@ demo/
 docs/                      User- and agent-facing syntax reference
 patches/                   Fixes that belong in the CMS, kept until they are upstream
 plugins/
-  aLattexPlugin.php        Three Event::listen calls — the only runtime entry points
+  aLattexPlugin.php        The Event::listen calls — the only runtime entry points
 src/
   aLattexServiceProvider.php  Extends EvolutionCMS\ServiceProvider
-  LattexEngine.php            Wraps Latte\Engine; owns the render pipeline
+  LattexEngine.php            Wraps Latte\Engine; owns the render pipeline and its compiled cache
+  CompileAwareEngine.php      Latte\Engine with an after-compile hook, for once-per-source warnings
   LatteViewEngine.php         Illuminate view Engine for views/<alias>.latte
   SourceLoader.php            Latte\Loader: roots, flat views and chunk: partials
   TracyBridge.php             Wires the panel on; the only place Latte's Tracy bridge is touched
@@ -188,7 +189,7 @@ Snippet parameters: `` [[name?&key=`value`&key2=`value2`]] ``
 |---|---|
 | Add a new EVO-style helper function in Latte | `src/EvoExtension.php` → `getFunctions()` |
 | Support an additional EVO tag syntax pattern | `src/EvoSyntaxBridge.php` → `DELIMITERS` constant (and `NAME_START`/`NAME_REST` if the name grammar changes) |
-| Change the Latte cache location | `src/LattexEngine.php` → `resolveCacheDir()` |
+| Change the Latte cache location | `src/LattexEngine.php` → `cacheDirectory()` |
 | Change what the Tracy panel shows, or its config keys | `src/TracyBridge.php` |
 | Change how a template is named in the panel and in errors | `src/LattexEngine.php` → `templateName()` / `renderView()` |
 | Change flat file or `chunk:` partial resolution | `src/SourceLoader.php` |
